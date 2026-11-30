@@ -98,6 +98,26 @@ function useReveal() {
 // Each language has its own render (English files have no suffix, Vietnamese ones end in .vi).
 const mediaPath = (name, lang) => `/media/${name}${lang === 'en' ? '' : `.${lang}`}`
 
+// iOS Safari only lets a video play without a tap when it is muted, and React sets `muted` as a property
+// but never writes the attribute, so it is set both ways here. Low Power Mode blocks even muted playback:
+// play() rejects, and the clip starts on the visitor's next tap anywhere on the page instead.
+function playMuted(v) {
+  v.muted = true
+  v.defaultMuted = true
+  v.setAttribute('muted', '')
+  const p = v.play()
+  if (!p) return
+  p.catch(() => {
+    const retry = () => {
+      document.removeEventListener('touchend', retry)
+      document.removeEventListener('click', retry)
+      if (v.isConnected && v.dataset.inView === '1') v.play().catch(() => {})
+    }
+    document.addEventListener('touchend', retry, { once: true, passive: true })
+    document.addEventListener('click', retry, { once: true })
+  })
+}
+
 function Clip({ name, label }) {
   const { lang } = useLang()
   const src = mediaPath(name, lang)
@@ -107,7 +127,8 @@ function Clip({ name, label }) {
     if (!v || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) v.play().catch(() => {})
+        v.dataset.inView = e.isIntersecting ? '1' : '0'
+        if (e.isIntersecting) playMuted(v)
         else v.pause()
       },
       { threshold: 0.3 },
