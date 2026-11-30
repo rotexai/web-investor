@@ -630,7 +630,7 @@ function Founder() {
 }
 
 // Share of the round per use of funds, in percent, in the order of round.funds in the dictionary.
-const FUND_SHARES = [40, 20, 20, 20]
+const FUND_SHARES = [29, 32, 22, 17]
 
 function Round() {
   const { t } = useLang()
