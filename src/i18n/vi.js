@@ -349,7 +349,7 @@ export default {
     deckBody: 'Đọc pitch deck, rồi cho chúng tôi biết bạn là ai. Chúng tôi trả lời qua email để sắp xếp một cuộc gọi, và chia sẻ phòng dữ liệu sau đó.',
     routes: {
       product: { title: 'Dùng thử sản phẩm thật', line: 'Mô tả một cửa hàng và xem RotexAI xây dựng ứng dụng cho cửa hàng đó.', label: 'portal.rotexai.com' },
-      call: { title: 'Đặt lịch gọi', line: '30 phút trao đổi với nhà sáng lập.', label: '[Liên kết lịch] · chưa có liên kết' },
+      call: { title: 'Đặt lịch gọi', line: '30 phút trao đổi với nhà sáng lập.', label: 'calendly.com/qvanle-rotexai' },
       deck: { title: 'Đọc pitch deck', line: 'Bài thuyết trình 13 trang, bằng tiếng Anh và tiếng Việt, có bản thuyết minh bằng giọng AI.', label: 'deck.rotexai.com' },
       dataRoom: { title: 'Phòng dữ liệu (data room)', line: 'Báo cáo tài chính và bảng cơ cấu cổ phần, được chia sẻ sau buổi trao đổi đầu tiên.', label: 'Theo lời mời' },
     },

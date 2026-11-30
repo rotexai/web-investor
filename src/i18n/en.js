@@ -349,7 +349,7 @@ export default {
     deckBody: 'Read the deck, then tell us who you are. We reply by email to set up a call, and share the data room after it.',
     routes: {
       product: { title: 'Try the live product', line: 'Describe a shop and watch RotexAI build its app.', label: 'portal.rotexai.com' },
-      call: { title: 'Book a call', line: '30 minutes with the founder.', label: '[Calendar link] · link pending' },
+      call: { title: 'Book a call', line: '30 minutes with the founder.', label: 'calendly.com/qvanle-rotexai' },
       deck: { title: 'Read the deck', line: 'The pitch in 13 slides, in English and Vietnamese, with an AI-voiced version.', label: 'deck.rotexai.com' },
       dataRoom: { title: 'Data room', line: 'Financials and cap table, shared after a first conversation.', label: 'By invitation' },
     },
