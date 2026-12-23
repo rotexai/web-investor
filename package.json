@@ -4,6 +4,9 @@
   "description": "RotexAI investor page: a calling card and routing hub for investors",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

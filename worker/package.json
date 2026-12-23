@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "description": "Cloudflare Worker behind the investor page's founder form (spec docs/specs/261118-investor-contact.md)",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "test": "vitest run",
     "dev": "wrangler dev",
